@@ -157,19 +157,29 @@ model:
 
 仓库的 `.gitignore` 已排除 `.env`、本机 CLI 配置、会话数据库、日志和认证文件。
 
-## 运行截图
+## 运行效果
 
-作业运行截图统一放置在 [`docs/images/`](docs/images/)：
+本项目已在 Apple Silicon macOS 上完成源码部署和 Electron 桌面端运行，接入 DeepSeek API
+并使用 `deepseek-chat` 完成实际对话验证。个人 Agent Profile 命名为 **Raindrop**，其配置与会话
+持久化在本机 `~/.hermes-ruyi`。同时创建了 Spotlight 可搜索的 `Raindrop.app` 启动器，后续无需
+打开终端即可启动桌面端。
 
-- `docs/images/hermes-desktop-running.png`：桌面端启动及对话页面
-- `docs/images/deepseek-chat-response.png`：DeepSeek 测试消息与回复
+### Raindrop 桌面端成功运行
 
-提交截图前必须遮挡 API Key、账号、私人目录、会话内容及其他敏感信息。目前仓库预留了截图目录，
-实际截图应在最终提交报告前补充。
+![Raindrop desktop running on macOS](docs/images/raindrop-desktop-running.png)
 
-## Windows 绿色版构建
+### Raindrop 使用 DeepSeek 正常回复
 
-建议在 Windows x64 实机或虚拟机中执行：
+![Raindrop responding with DeepSeek Chat](docs/images/raindrop-deepseek-chat.png)
+
+截图仅展示课程项目运行效果，不包含 API Key、Provider 私人配置或认证信息。
+
+## Windows 绿色版说明
+
+课程资料中已经提供 `RuyiHermesAgent-Portable-0.1.1-x64.exe`。本次实践在 macOS 上完成源码
+部署、运行和 DeepSeek 接入，**不声称在 macOS 上自行构建了 Windows EXE**。
+
+如果后续需要独立复现 Windows 绿色版构建，应在 Windows x64 实机或虚拟机中执行：
 
 ```powershell
 npm ci
