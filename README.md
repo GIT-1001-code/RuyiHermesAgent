@@ -93,7 +93,23 @@ hermes
 npm run dev --workspace apps/desktop
 ```
 
-需要隔离个人配置时，可以指定临时 Hermes 主目录：
+### macOS 图形化启动器
+
+本机持久化版本安装为 `~/Applications/Raindrop.app`，可以在 Finder 中双击，或通过
+Command + Space 搜索 **Raindrop** 启动，无需打开终端。启动器使用固定数据目录
+`~/.hermes-ruyi`，并自动连接当前项目源码。
+
+可维护的无凭据启动脚本位于：
+
+```text
+scripts/launch-raindrop.command
+```
+
+启动日志位于 `~/.hermes-ruyi/logs/launcher.log`。脚本带有单实例保护；检测到桌面端已经
+运行时会激活现有 Electron 窗口，不会重复启动后端。API Key、Profile 和会话只保存在
+`~/.hermes-ruyi`，不属于 Git 仓库。
+
+自动启动器的正式数据目录禁止指向 `/tmp`。只有进行一次性、可丢弃的开发测试时，才可以显式指定临时 Hermes 主目录：
 
 ```bash
 HERMES_HOME=/tmp/ruyi-hermes-desktop \
